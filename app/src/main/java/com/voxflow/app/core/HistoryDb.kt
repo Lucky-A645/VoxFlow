@@ -21,7 +21,9 @@ class HistoryDb(private val context: Context) {
     private val dbHelper = DbHelper(context)
     private val executor = Executors.newSingleThreadExecutor()
 
-    private const val MAX_ENTRIES = 500
+    companion object {
+        private const val MAX_ENTRIES = 500
+    }
 
     fun insert(rawText: String, cleanText: String, modelUsed: String, packageName: String, callback: (Long) -> Unit) {
         executor.execute {

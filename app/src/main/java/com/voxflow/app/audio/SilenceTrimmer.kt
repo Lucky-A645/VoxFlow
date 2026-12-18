@@ -25,7 +25,7 @@ class SilenceTrimmer {
 
         // Adaptive noise threshold: median of first 20 frames (or all if fewer)
         val sampleFrames = kotlin.math.min(20, frameCount)
-        val sortedRms = frameRms.take(sampleFrames).sortedArray()
+        val sortedRms = frameRms.take(sampleFrames).sorted()
         val noiseFloor = sortedRms[sortedRms.size / 2]
         val threshold = (noiseFloor * 2.5f).coerceAtLeast(500f) // Min threshold ~500
 

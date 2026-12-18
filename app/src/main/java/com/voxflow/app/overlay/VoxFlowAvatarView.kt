@@ -182,6 +182,10 @@ class VoxFlowAvatarView(
                 morphProgress = 0f
                 spring.reset(0f)
             }
+            AvatarMode.ANGRY, AvatarMode.THINKING, AvatarMode.ERROR_RETRY -> {
+                // No special transition handling needed
+            }
+            AvatarMode.HIDDEN -> Unit
         }
     }
 
@@ -320,7 +324,7 @@ class VoxFlowAvatarView(
                 cx, cy - r * breathScale,
                 cx, cy - r * breathScale * 0.65f,
                 intArrayOf(0x1AFFFFFF, 0x00000000),
-                null,
+                floatArrayOf(0f, 1f),
                 Shader.TileMode.CLAMP
             )
             canvas.drawCircle(cx, cy - r * breathScale * 0.35f, r * breathScale * 0.35f, sheenPaint)
@@ -499,11 +503,11 @@ class VoxFlowAvatarView(
         // Outer specular hairline: vertical gradient #66FFFFFF top -> #14FFFFFF middle -> #33FFFFFF bottom
         val rimRect = RectF(cx - r, cy - r, cx + r, cy + r)
         val sweepGradient = SweepGradient(cx, cy, intArrayOf(
-            0x66FFFFFF, // top
-            0x14FFFFFF, // right
-            0x33FFFFFF, // bottom
-            0x14FFFFFF, // left
-            0x66FFFFFF  // top
+            0x66FFFFFF.toInt(), // top
+            0x14FFFFFF.toInt(), // right
+            0x33FFFFFF.toInt(), // bottom
+            0x14FFFFFF.toInt(), // left
+            0x66FFFFFF.toInt()  // top
         ), floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f))
         orbStrokePaint.shader = sweepGradient
         orbStrokePaint.strokeWidth = 1f
@@ -514,7 +518,7 @@ class VoxFlowAvatarView(
             cx, cy - r,
             cx, cy - r * 0.65f,
             intArrayOf(0x1AFFFFFF, 0x00000000),
-            null,
+            floatArrayOf(0f, 1f),
             Shader.TileMode.CLAMP
         )
         sheenPaint.style = Paint.Style.FILL
@@ -549,7 +553,7 @@ class VoxFlowAvatarView(
         val voiceLift = if (avatarState.mode == AvatarMode.RELAX) -smoothedAmplitude * 2.2f * (resources.displayMetrics.density) else 0f
         val voiceRadiusPulse = if (avatarState.mode == AvatarMode.RELAX) smoothedAmplitude * 2.0f * (resources.displayMetrics.density) else 0f
 
-        faceEyePaint.color = 0xFFFFFFFF
+        faceEyePaint.color = 0xFFFFFFFF.toInt()
 
         // Left eye
         eyeRect.set(
@@ -598,7 +602,7 @@ class VoxFlowAvatarView(
         }
 
         // Mouth
-        faceMouthPaint.color = 0xFFFFFFFF
+        faceMouthPaint.color = 0xFFFFFFFF.toInt()
         mouthPath.reset()
 
         val mouthControlY = when (avatarState.mode) {
@@ -637,7 +641,7 @@ class VoxFlowAvatarView(
         val rotation = (animationTime * 240f) % 360f // 240 deg/s
         val speedBoost = if (avatarState.isFallbackActive || animationTime > 3f) 1.6f else 1f
 
-        thinkingOrbitPaint.color = 0xFFFFFFFF
+        thinkingOrbitPaint.color = 0xFFFFFFFF.toInt()
         thinkingOrbitPaint.strokeWidth = 2.5f
         thinkingOrbitPath.reset()
         thinkingOrbitPath.addArc(
@@ -702,7 +706,7 @@ class VoxFlowAvatarView(
     private enum class IconType { CANCEL, DONE, RETRY }
 
     private fun drawIconButton(canvas: Canvas, rect: RectF, type: IconType) {
-        iconPaint.color = 0xFFFFFFFF
+        iconPaint.color = 0xFFFFFFFF.toInt()
         val cx = rect.centerX()
         val cy = rect.centerY()
         val size = min(rect.width(), rect.height()) * 0.45f
@@ -737,7 +741,7 @@ class VoxFlowAvatarView(
     }
 
     private fun drawCheckmark(canvas: Canvas, cx: Float, cy: Float, r: Float, progress: Float) {
-        checkmarkPaint.color = 0xFFFFFFFF
+        checkmarkPaint.color = 0xFFFFFFFF.toInt()
         checkmarkPaint.strokeWidth = max(3f, r * 0.08f)
         checkmarkPath.reset()
         val size = r * 0.5f

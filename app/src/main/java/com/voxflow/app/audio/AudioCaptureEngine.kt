@@ -61,8 +61,9 @@ class AudioCaptureEngine {
                 // Write to buffer
                 if (buffer.size() < MAX_BUFFER_BYTES) {
                     for (i in 0 until readResult) {
-                        buffer.write(readBuffer[i] and 0xFF)
-                        buffer.write((readBuffer[i] shr 8) and 0xFF)
+                        val sample = readBuffer[i].toInt()
+                        buffer.write(sample and 0xFF)
+                        buffer.write((sample shr 8) and 0xFF)
                     }
                 }
 
@@ -94,7 +95,7 @@ class AudioCaptureEngine {
         val pcmBytes = buffer.toByteArray()
         val pcmShorts = ShortArray(pcmBytes.size / 2)
         for (i in 0 until pcmShorts.size) {
-            pcmShorts[i] = (pcmBytes[i * 2 + 1] shl 8 | (pcmBytes[i * 2] and 0xFF)).toShort()
+            pcmShorts[i] = ((pcmBytes[i * 2 + 1].toInt() shl 8) or (pcmBytes[i * 2].toInt() and 0xFF)).toShort()
         }
 
         val durationSec = pcmShorts.size.toFloat() / SAMPLE_RATE

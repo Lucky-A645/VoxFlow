@@ -1,7 +1,9 @@
 package com.voxflow.app.network
 
-import android.util.Base64
 import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Deferred
@@ -21,7 +23,10 @@ class GroqClient {
         .build()
 
     private var preWarmJob: Deferred<Unit>? = null
-    private const val BASE_URL = "https://api.groq.com/openai/v1"
+
+    companion object {
+        private const val BASE_URL = "https://api.groq.com/openai/v1"
+    }
 
     fun preWarm() {
         if (preWarmJob != null && !preWarmJob!!.isCompleted) return
@@ -104,7 +109,7 @@ class GroqClient {
                     addFormDataPart(
                         "file",
                         "audio.wav",
-                        RequestBody.create(wavFile.readBytes(), MediaType.parse("audio/wav"))
+                        wavFile.asRequestBody("audio/wav".toMediaType())
                     )
                 }
                 .build()
@@ -178,8 +183,7 @@ class GroqClient {
             val request = Request.Builder()
                 .url("$BASE_URL/chat/completions")
                 .addHeader("Authorization", "Bearer $apiKey")
-                .addHeader("Content-Type", "application/json")
-                .post(RequestBody.create(requestBody, MediaType.parse("application/json")))
+                .post(requestBody.toRequestBody("application/json; charset=utf-8".toMediaType()))
                 .build()
 
             client.newCall(request).execute().use { response ->
@@ -197,7 +201,7 @@ class GroqClient {
 
     fun shutdown() {
         preWarmJob?.cancel()
-        client.dispatcher().executorService.shutdown()
-        client.connectionPool().evictAll()
+        client.dispatcher.executorService.shutdown()
+        client.connectionPool.evictAll()
     }
 }

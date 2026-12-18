@@ -3,7 +3,6 @@ package com.voxflow.app.overlay
 import android.graphics.Rect
 import android.view.WindowInsets
 import android.view.WindowMetrics
-import android.window.WindowManager
 import com.voxflow.app.VoxFlowApp
 
 class AvatarPositioner(

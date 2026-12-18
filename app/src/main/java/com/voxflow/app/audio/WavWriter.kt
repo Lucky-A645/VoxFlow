@@ -1,51 +1,51 @@
 package com.voxflow.app.audio
 
-import java.io.ByteArrayOutputStream
-import java.io.DataOutputStream
+import java.io.File
+import java.io.FileOutputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 class WavWriter {
 
-    private val SAMPLE_RATE = 16000
-    private val CHANNELS = 1
-    private val BITS_PER_SAMPLE = 16
-
-    fun writeWav(pcmShorts: ShortArray): ByteArray {
-        val byteArrayOutputStream = ByteArrayOutputStream()
-        val dataOutputStream = DataOutputStream(byteArrayOutputStream)
-
-        val dataSize = pcmShorts.size * 2 // 2 bytes per sample
-        val fileSize = 36 + dataSize
-
-        // RIFF header
-        dataOutputStream.writeBytes("RIFF")
-        dataOutputStream.writeInt(fileSize)
-        dataOutputStream.writeBytes("WAVE")
-
-        // fmt chunk
-        dataOutputStream.writeBytes("fmt ")
-        dataOutputStream.writeInt(16) // Subchunk1Size for PCM
-        dataOutputStream.writeShort(1) // AudioFormat (1 = PCM)
-        dataOutputStream.writeShort(CHANNELS)
-        dataOutputStream.writeInt(SAMPLE_RATE)
-        dataOutputStream.writeInt(SAMPLE_RATE * CHANNELS * BITS_PER_SAMPLE / 8) // ByteRate
-        dataOutputStream.writeShort(CHANNELS * BITS_PER_SAMPLE / 8) // BlockAlign
-        dataOutputStream.writeShort(BITS_PER_SAMPLE)
-
-        // data chunk
-        dataOutputStream.writeBytes("data")
-        dataOutputStream.writeInt(dataSize)
-
-        // Write PCM data
-        for (sample in pcmShorts) {
-            dataOutputStream.writeShort(sample)
-        }
-
-        dataOutputStream.flush()
-        return byteArrayOutputStream.toByteArray()
+    companion object {
+        private const val SAMPLE_RATE = 16000
+        private const val CHANNELS = 1
+        private const val BITS_PER_SAMPLE = 16
     }
 
-    fun writeWavToFile(pcmShorts: ShortArray, file: java.io.File) {
+    fun writeWav(pcmShorts: ShortArray): ByteArray {
+        val dataSize = pcmShorts.size * 2
+        val fileSize = 36 + dataSize
+        val byteRate = SAMPLE_RATE * CHANNELS * BITS_PER_SAMPLE / 8
+        val blockAlign = CHANNELS * BITS_PER_SAMPLE / 8
+
+        val buffer = ByteBuffer.allocate(44 + dataSize).order(ByteOrder.LITTLE_ENDIAN)
+
+        buffer.put("RIFF".toByteArray(Charsets.US_ASCII))
+        buffer.putInt(fileSize)
+        buffer.put("WAVE".toByteArray(Charsets.US_ASCII))
+
+        buffer.put("fmt ".toByteArray(Charsets.US_ASCII))
+        buffer.putInt(16)
+        buffer.putShort(1.toShort())
+        buffer.putShort(CHANNELS.toShort())
+        buffer.putInt(SAMPLE_RATE)
+        buffer.putInt(byteRate)
+        buffer.putShort(blockAlign.toShort())
+        buffer.putShort(BITS_PER_SAMPLE.toShort())
+
+        buffer.put("data".toByteArray(Charsets.US_ASCII))
+        buffer.putInt(dataSize)
+
+        for (sample in pcmShorts) {
+            buffer.putShort(sample)
+        }
+
+        return buffer.array()
+    }
+
+    fun writeWavToFile(pcmShorts: ShortArray, file: File) {
         val wavBytes = writeWav(pcmShorts)
-        java.io.FileOutputStream(file).use { it.write(wavBytes) }
+        FileOutputStream(file).use { it.write(wavBytes) }
     }
 }

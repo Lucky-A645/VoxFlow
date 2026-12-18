@@ -1,40 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.VoxFlow" parent="Theme.Material3.Dark.NoActionBar">
-        <!-- Pure OLED Black Background -->
-        <item name="colorPrimary">#FFFFFF</item>
-        <item name="colorPrimaryContainer">#1A1A1A</item>
-        <item name="colorSecondary">#A0A0A0</item>
-        <item name="colorSecondaryContainer">#1A1A1A</item>
-        <item name="colorSurface">#000000</item>
-        <item name="colorSurfaceContainer">#080808</item>
-        <item name="colorSurfaceContainerHigh">#101010</item>
-        <item name="colorSurfaceContainerHighest">#181818</item>
-        <item name="colorOnPrimary">#000000</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="colorOnSurfaceVariant">#A0A0A0</item>
-        <item name="colorOutline">#2A2A2A</item>
-        <item name="colorOutlineVariant">#1A1A1A</item>
-        <item name="colorInverseSurface">#FFFFFF</item>
-        <item name="colorInverseOnSurface">#000000</item>
-        <item name="colorError">#FF6B6B</item>
-        <item name="colorErrorContainer">#3D1A1A</item>
-        <item name="colorOnError">#FFFFFF</item>
-        <item name="colorOnErrorContainer">#FFDADA</item>
-        <item name="android:windowBackground">#000000</item>
-        <item name="android:colorBackground">#000000</item>
-        <item name="android:navigationBarColor">#000000</item>
+    <style name="Theme.VoxFlow" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:windowTranslucentStatus">false</item>
-        <item name="android:windowTranslucentNavigation">false</item>
-    </style>
-
-    <style name="Theme.VoxFlow.Transparent" parent="Theme.VoxFlow">
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="colorSurface">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>

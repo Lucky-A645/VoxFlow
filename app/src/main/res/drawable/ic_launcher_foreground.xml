@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Centered VoxFlow 5-bar V logo -->
+    <!-- Bar 0 (leftmost) - highest -->
+    <path
+        android:pathData="M30.24,20.52 L42.696,20.52 A6.228,6.228 0 0 1 42.696,65.88 L30.24,65.88 A6.228,6.228 0 0 1 30.24,20.52 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 1 - middle-high -->
+    <path
+        android:pathData="M48.276,31.86 L60.732,31.86 A6.228,6.228 0 0 1 60.732,77.22 L48.276,77.22 A6.228,6.228 0 0 1 48.276,31.86 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 2 (center) - lowest -->
+    <path
+        android:pathData="M66.312,43.2 L78.768,43.2 A6.228,6.228 0 0 1 78.768,88.56 L66.312,88.56 A6.228,6.228 0 0 1 66.312,43.2 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 3 - middle-high -->
+    <path
+        android:pathData="M84.348,31.86 L96.804,31.86 A6.228,6.228 0 0 1 96.804,77.22 L84.348,77.22 A6.228,6.228 0 0 1 84.348,31.86 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 4 (rightmost) - highest -->
+    <path
+        android:pathData="M102.384,20.52 L114.84,20.52 A6.228,6.228 0 0 1 114.84,65.88 L102.384,65.88 A6.228,6.228 0 0 1 102.384,20.52 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

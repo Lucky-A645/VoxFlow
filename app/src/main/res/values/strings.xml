@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VoxFlow</string>
+    <string name="app_description">Voice-to-Text with AI-powered cleanup for Hinglish &amp; English</string>
+    <string name="accessibility_service_description">VoxFlow needs accessibility access to detect text fields and provide the floating voice bubble above your keyboard.</string>
+    <string name="notification_channel_name">Voice Recording</string>
+    <string name="notification_channel_description">Shows when VoxFlow is actively recording your voice</string>
+    <string name="recording_in_progress">Recording in progress...</string>
+    <string name="tap_to_stop">Tap to stop</string>
+</resources>

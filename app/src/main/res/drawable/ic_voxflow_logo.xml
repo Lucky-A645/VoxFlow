@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1"
+    android:viewportHeight="1">
+    <!-- 5 vertical pill bars forming a symmetrical V -->
+    <!-- Bar 0 (leftmost) - highest -->
+    <path
+        android:pathData="M0.1405,0.19 L0.2555,0.19 A0.0575,0.0575 0 0 1 0.2555,0.61 L0.1405,0.61 A0.0575,0.0575 0 0 1 0.1405,0.19 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 1 - middle-high -->
+    <path
+        android:pathData="M0.3075,0.295 L0.4225,0.295 A0.0575,0.0575 0 0 1 0.4225,0.715 L0.3075,0.715 A0.0575,0.0575 0 0 1 0.3075,0.295 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 2 (center) - lowest -->
+    <path
+        android:pathData="M0.4745,0.40 L0.5895,0.40 A0.0575,0.0575 0 0 1 0.5895,0.82 L0.4745,0.82 A0.0575,0.0575 0 0 1 0.4745,0.40 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 3 - middle-high -->
+    <path
+        android:pathData="M0.6415,0.295 L0.7565,0.295 A0.0575,0.0575 0 0 1 0.7565,0.715 L0.6415,0.715 A0.0575,0.0575 0 0 1 0.6415,0.295 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Bar 4 (rightmost) - highest -->
+    <path
+        android:pathData="M0.8085,0.19 L0.9235,0.19 A0.0575,0.0575 0 0 1 0.9235,0.61 L0.8085,0.61 A0.0575,0.0575 0 0 1 0.8085,0.19 Z"
+        android:fillColor="#FFFFFF" />
+</vector>
